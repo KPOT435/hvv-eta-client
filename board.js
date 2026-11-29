@@ -2,9 +2,23 @@ const board = document.querySelector("#directions");
 const template = document.querySelector("#direction-template");
 const stopName = document.querySelector("#stop-name");
 const status = document.querySelector("#board-status");
+const clock = document.querySelector("#current-time");
+const hamburgTime = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Berlin",
+  hourCycle: "h23",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+});
 const updateAge = document.querySelector("#update-age");
 const ageStep = 5_000;
 let lastUpdatedAt = NaN;
+
+function showCurrentTime() {
+  const time = hamburgTime.format(new Date());
+  clock.dateTime = time;
+  clock.textContent = time;
+}
 
 function showUpdateAge() {
   updateAge.hidden = !Number.isFinite(lastUpdatedAt);
@@ -76,5 +90,7 @@ async function refreshBoard() {
   }
 }
 
+showCurrentTime();
+setInterval(showCurrentTime, 1_000);
 refreshBoard();
 setInterval(showUpdateAge, ageStep);
